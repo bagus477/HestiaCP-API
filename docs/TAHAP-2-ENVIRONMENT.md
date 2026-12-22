@@ -241,14 +241,20 @@ File yang dikecualikan:
 - src.zip.
 - File log dan DS_Store.
 
-Status pada saat dokumentasi dibuat:
-- Branch main.
-- Source frontend dan backend tersedia secara lokal tetapi belum di-commit.
-- Dua placeholder `.gitkeep` dari struktur repository lama terdeteksi terhapus.
-- Belum ada file staged.
-- File `.env` tidak tracked dan dependency/build output dikecualikan.
-- Commit finalisasi dan push masih menunggu audit staged files.
+Status setelah commit source pada 22 Desember 2026:
 
+- Branch: main.
+- Remote: origin/main.
+- Commit source berhasil dibuat secara lokal.
+- Commit ID: `6f7a6f29553eed21a49e8779a4fd51305324849e`.
+- Pesan: `Finalize Tahap 2 - Environment Setup`.
+- Perubahan: 181 files changed, 27376 insertions.
+- Dua placeholder `.gitkeep` lama tidak lagi berada pada struktur direktori lama.
+- AGENTS.md dan CLAUDE.md dipertahankan lokal dan dikecualikan dari Git.
+- `.env`, vendor, node_modules, dist, build, src.zip dan favicon backend kosong dikecualikan.
+- Kedua lock file dependency masuk commit.
+- Dokumentasi final masih memerlukan commit tersendiri.
+- Push GitHub belum dilakukan; status terakhir main ahead 1 dari origin/main.
 ## 10. Masalah dan Catatan untuk Tahap Berikutnya
 
 1. Frontend menggunakan konfigurasi base URL API /api, sedangkan Laravel menggunakan /api/v1.
@@ -260,7 +266,7 @@ Status pada saat dokumentasi dibuat:
 7. Backup dan restore belum terintegrasi dengan HestiaCP.
 8. Timezone Laravel saat ini UTC.
 9. APP_DEBUG harus dinonaktifkan pada production.
-10. File source aktif belum dicatat dalam commit Git baru.
+10. Source frontend dan backend telah dicatat dalam commit lokal `6f7a6f29553eed21a49e8779a4fd51305324849e`; push GitHub masih menunggu.
 
 ## 11. Batasan Tahap 2
 
@@ -291,6 +297,14 @@ Backend:
 - PHPUnit berhasil menjalankan dua test dasar.
 
 Status Tahap 2:
-Pemeriksaan environment dan keamanan utama telah berhasil.
-Finalisasi masih menunggu staging selektif, audit staged files,
-commit lokal, verifikasi commit, dan pembaruan sinkronisasi remote.
+
+Environment lokal frontend dan backend berhasil dipersiapkan dan diuji.
+Source frontend dan backend telah masuk commit lokal:
+`6f7a6f29553eed21a49e8779a4fd51305324849e`.
+
+Finalisasi Tahap 2 masih menunggu:
+- Commit dokumentasi final.
+- Push commit ke GitHub.
+- Verifikasi sinkronisasi branch lokal dan remote.
+
+Tahap 3 belum dimulai.
