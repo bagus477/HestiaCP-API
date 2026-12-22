@@ -1,0 +1,30 @@
+# Environment and secrets
+**/.env
+**/.env.*
+!**/.env.example
+
+# Dependencies
+**/node_modules/
+**/vendor/
+
+# Build output
+**/dist/
+**/build/
+
+# Local database
+NEXHOST-backend/database/*.sqlite
+NEXHOST-backend/database/*.sqlite-*
+
+# Old or alternate frontend archive
+/NEXHOST-frontend/src.zip
+
+# Logs and operating-system files
+*.log
+.DS_Store
+
+# Local AI/editor guidance (not required by project)
+/NEXHOST-backend/AGENTS.md
+/NEXHOST-backend/CLAUDE.md
+
+# Empty unused backend favicon placeholder
+/NEXHOST-backend/public/favicon.ico
