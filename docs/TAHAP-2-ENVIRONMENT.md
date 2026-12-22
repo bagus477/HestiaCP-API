@@ -218,43 +218,50 @@ git@github.com:bagus477/HestiaCP-API.git
 Branch:
 main
 
-Commit awal yang dipertahankan:
-5ee67ae1c8df3747db0da69f40190c6285e8f4ca
+Commit awal:
+`5ee67ae1c8df3747db0da69f40190c6285e8f4ca`
 
-Root repository telah dipindahkan dari:
-~/
-
-Menjadi:
-Hestia-Integration/
+Root repository telah dipindahkan ke:
+`Hestia-Integration/`
 
 Backup metadata Git:
-../.git-home-backup-20261221/
+`../.git-home-backup-20261221/`
 
-Root .gitignore telah dibuat.
+Backup branch sebelum merge:
+`backup/pre-merge-local-20261222`
 
-File yang dikecualikan:
-- .env dan file environment lokal.
-- node_modules.
-- vendor.
+Root `.gitignore` mengatur pengecualian:
+- `.env` dan file environment lokal selain `.env.example`.
+- node_modules dan vendor.
 - dist dan build.
 - Database SQLite lokal.
 - src.zip.
 - File log dan DS_Store.
+- AGENTS.md dan CLAUDE.md lokal.
+- Favicon backend kosong yang tidak digunakan.
 
-Status setelah commit source pada 22 Desember 2026:
+### Status Git setelah finalisasi 22 Desember 2026
 
-- Branch: main.
-- Remote: origin/main.
-- Commit source berhasil dibuat secara lokal.
-- Commit ID: `6f7a6f29553eed21a49e8779a4fd51305324849e`.
-- Pesan: `Finalize Tahap 2 - Environment Setup`.
-- Perubahan: 181 files changed, 27376 insertions.
-- Dua placeholder `.gitkeep` lama tidak lagi berada pada struktur direktori lama.
-- AGENTS.md dan CLAUDE.md dipertahankan lokal dan dikecualikan dari Git.
-- `.env`, vendor, node_modules, dist, build, src.zip dan favicon backend kosong dikecualikan.
-- Kedua lock file dependency masuk commit.
-- Dokumentasi final masih memerlukan commit tersendiri.
-- Push GitHub belum dilakukan; status terakhir main ahead 1 dari origin/main.
+- Branch lokal: `main`.
+- Remote: `origin/main`.
+- Commit source: `6f7a6f29553eed21a49e8779a4fd51305324849e`.
+- Commit dokumentasi awal: `e51923e2214aec5be4be6d34c26c0118ce21ff0e`.
+- Merge commit: `ba40a4f88851f9e767a2bb138ff622b59d8087ba`.
+- Merge mempertahankan kedua parent, yaitu commit lokal dan commit remote `39fdd6c9e0007e2244864d3b54177353ff139ed3`.
+- Push ke GitHub berhasil pada 22 Desember 2026.
+- HEAD lokal dan `origin/main` sama.
+- `git rev-list --left-right --count origin/main...main` menghasilkan `0 0`.
+- Working tree bersih setelah push.
+- Backup branch lokal dipertahankan sebagai pengaman.
+
+Empat file yang dikeluarkan dari Git tracking:
+- `NEXHOST-backend/AGENTS.md`
+- `NEXHOST-backend/CLAUDE.md`
+- `NEXHOST-backend/public/favicon.ico` (file kosong)
+- `NEXHOST-frontend/src.zip` (snapshot lama sekitar 49.9 MB)
+
+Salinan keempat file tersebut tetap dipertahankan secara lokal dan tidak dihapus.
+
 ## 10. Masalah dan Catatan untuk Tahap Berikutnya
 
 1. Frontend menggunakan konfigurasi base URL API /api, sedangkan Laravel menggunakan /api/v1.
@@ -266,7 +273,7 @@ Status setelah commit source pada 22 Desember 2026:
 7. Backup dan restore belum terintegrasi dengan HestiaCP.
 8. Timezone Laravel saat ini UTC.
 9. APP_DEBUG harus dinonaktifkan pada production.
-10. Source frontend dan backend telah dicatat dalam commit lokal `6f7a6f29553eed21a49e8779a4fd51305324849e`; push GitHub masih menunggu.
+10. Source frontend, backend, dan dokumentasi telah disinkronkan dengan GitHub melalui merge commit `ba40a4f88851f9e767a2bb138ff622b59d8087ba`.
 
 ## 11. Batasan Tahap 2
 
@@ -280,31 +287,60 @@ Tidak dilakukan:
 
 ## 12. Kesimpulan
 
-Environment lokal frontend dan backend telah berhasil dipersiapkan.
+### Hasil Tahap 2
+
+Environment development lokal berhasil dipersiapkan.
 
 Frontend:
-- Dependency terpasang.
-- Development server berjalan.
-- Production build berhasil.
+- Dependency berhasil dipasang.
+- Development server dan HTTP frontend berhasil diuji.
 - ESLint berhasil.
+- Production build berhasil memproses 2.320 modul.
 
 Backend:
-- Dependency terpasang.
-- Laravel runtime berhasil.
-- MariaDB terkoneksi.
-- Migration berhasil.
-- API routes berhasil dimuat.
-- PHPUnit berhasil menjalankan dua test dasar.
+- Dependency Composer berhasil dipasang.
+- Composer validation valid.
+- Laravel runtime berhasil diuji.
+- MariaDB berhasil terkoneksi.
+- 23 migration berhasil dijalankan.
+- 19 tabel tersedia.
+- 67 API routes berhasil dimuat.
+- PHPUnit: 2 tests passed, 2 assertions.
 
-Status Tahap 2:
+Keamanan:
+- AdminSeeder menggunakan `NEXHOST_ADMIN_PASSWORD`.
+- Seeder menolak password kosong.
+- Seeder menggunakan `firstOrCreate()`.
+- Password User Model menggunakan hashing otomatis.
+- `.env` tidak masuk repository.
+- Credential admin dan database belum dikonfigurasi.
+- Seeder belum dijalankan.
 
-Environment lokal frontend dan backend berhasil dipersiapkan dan diuji.
-Source frontend dan backend telah masuk commit lokal:
-`6f7a6f29553eed21a49e8779a4fd51305324849e`.
+Git dan dokumentasi:
+- Source frontend dan backend masuk repository GitHub.
+- Riwayat lokal dan riwayat developer berhasil digabung.
+- Merge commit: `ba40a4f88851f9e767a2bb138ff622b59d8087ba`.
+- Push berhasil.
+- Branch `main` dan `origin/main` sinkron.
+- Working tree bersih.
+- Laporan Tahap 2 telah diperbarui.
 
-Finalisasi Tahap 2 masih menunggu:
-- Commit dokumentasi final.
-- Push commit ke GitHub.
-- Verifikasi sinkronisasi branch lokal dan remote.
+### Keterbatasan yang masih ada
+
+- Automated testing backend baru mencakup dua test dasar.
+- Integrasi React dan Laravel belum dilakukan.
+- Hestia API Client belum tersedia.
+- Integrasi layanan hosting dengan HestiaCP belum dilakukan.
+- Deployment production belum dilakukan.
+
+### Status Akhir Tahap 2
+
+**SELESAI — 22 Desember 2026.**
+
+Environment development telah dipersiapkan, diuji, didokumentasikan, dan source code telah disinkronkan dengan GitHub.
 
 Tahap 3 belum dimulai.
+
+Tahap berikutnya adalah Integrasi Frontend dan Backend (React–Laravel), dengan fokus pada API Contract, base URL, endpoint, HTTP method, request/response, authentication Sanctum, dan seluruh halaman React.
+
+Tidak ada perubahan arsitektur project yang disetujui selain yang tercatat dalam keputusan teknis.
